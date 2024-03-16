@@ -2,13 +2,16 @@ package se.nullable.flickboard.model
 
 import se.nullable.flickboard.R
 import se.nullable.flickboard.util.HardLineBreakIterator
+import se.nullable.flickboard.util.replaceElement
 import java.text.BreakIterator
 
 data class Layout(
     val mainLayer: Layer,
     val shiftLayer: Layer = mainLayer.autoShift(),
     val controlLayer: Layer? = null
-)
+) {
+    fun editable(): Layout = copy(mainLayer = mainLayer.editable())
+}
 
 data class Layer(val keyRows: List<List<KeyM>>) {
     private inline fun zipKeys(other: Layer, f: (KeyM, KeyM) -> KeyM): Layer =
@@ -32,8 +35,37 @@ data class Layer(val keyRows: List<List<KeyM>>) {
     fun chain(other: Layer): Layer =
         copy(keyRows = keyRows.zip(other.keyRows) { thisRow, otherRow -> thisRow + otherRow })
 
-    private inline fun mapKeys(f: (KeyM) -> KeyM): Layer =
-        copy(keyRows = keyRows.map { row -> row.map { key -> f(key) } })
+    private inline fun mapKeysWithCoords(f: (KeyM, Int, Int) -> KeyM): Layer =
+        copy(keyRows = keyRows.mapIndexed { rowI, row ->
+            row.mapIndexed { col, key ->
+                f(
+                    key,
+                    rowI,
+                    col
+                )
+            }
+        })
+
+    private inline fun mapKeys(f: (KeyM) -> KeyM): Layer = mapKeysWithCoords { key, _, _ -> f(key) }
+
+    fun editable(): Layer =
+        mapKeysWithCoords { key, row, col -> key.editable(row = row, col = col) }
+
+    fun findAction(coords: ActionCoordinates): Action? =
+        keyRows[coords.row][coords.col].actions[coords.direction]
+
+    fun replaceAction(coords: ActionCoordinates, action: Action?): Layer =
+        copy(keyRows = keyRows.replaceElement(coords.row) { row ->
+            row.replaceElement(coords.col) { key ->
+                key.copy(
+                    actions = if (action != null) {
+                        key.actions + (coords.direction to action)
+                    } else {
+                        key.actions - coords.direction
+                    },
+                )
+            }
+        })
 
     fun autoShift(): Layer =
         mapKeys { it.autoShift() }
@@ -54,6 +86,8 @@ data class Layer(val keyRows: List<List<KeyM>>) {
     }
 }
 
+data class ActionCoordinates(val row: Int, val col: Int, val direction: Direction)
+
 data class KeyM(
     val actions: Map<Direction, Action>,
     // Fast actions are performed immediately when detected, rather than when the finger is released.
@@ -62,6 +96,18 @@ data class KeyM(
     val colspan: Int = 1,
     val shift: KeyM? = null
 ) {
+    fun editable(row: Int, col: Int): KeyM =
+        copy(actions = Direction.entries.associateWith { direction ->
+            Action.Editable(
+                actions[direction],
+                ActionCoordinates(
+                    direction = direction,
+                    row = row,
+                    col = col,
+                ),
+            )
+        })
+
     fun mergeFallback(fallback: KeyM): KeyM = copy(
         actions = fallback.actions + actions,
         shift = when {
@@ -252,6 +298,11 @@ sealed class Action {
     data object EnableVoiceMode : Action() {
         override fun visual(modifier: ModifierState?): ActionVisual =
             ActionVisual.Icon(R.drawable.baseline_mic_24)
+    }
+
+    data class Editable(val action: Action?, val coords: ActionCoordinates) : Action() {
+        override fun visual(modifier: ModifierState?): ActionVisual =
+            action?.visual(modifier) ?: ActionVisual.None
     }
 }
 

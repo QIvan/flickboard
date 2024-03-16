@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.inputmethodservice.InputMethodService
 import android.os.Build
+import android.util.Log
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
 import android.view.View
@@ -460,6 +461,10 @@ class KeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistry
                                                 .showSnackbar("No voice input method found")
                                         }
                                     }
+                                }
+
+                                is Action.Editable -> {
+                                    Log.e(null, "A layout used by KeyboardService should never contain an Editable action")
                                 }
                             }
                         }

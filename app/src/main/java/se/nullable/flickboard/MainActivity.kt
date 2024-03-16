@@ -23,6 +23,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import se.nullable.flickboard.ui.FlickBoardParent
+import se.nullable.flickboard.ui.LayoutEditor
 import se.nullable.flickboard.ui.LocalAppSettings
 import se.nullable.flickboard.ui.SettingsHomePage
 import se.nullable.flickboard.ui.SettingsSectionPage
@@ -52,6 +53,9 @@ class MainActivity : ComponentActivity() {
                                             onNavigateToSection = { section ->
                                                 navController.navigate("settings/${section.key}")
                                             },
+                                            onNavigateToLayoutEditor = {
+                                                navController.navigate("layout-editor")
+                                            },
                                             modifier = Modifier.padding(padding)
                                         )
                                     }
@@ -75,6 +79,22 @@ class MainActivity : ComponentActivity() {
                                                 modifier = Modifier.padding(padding)
                                             )
                                         }
+                                    }
+                                }
+                                composable("layout-editor") {
+                                    Scaffold(topBar = {
+                                        TopAppBar(
+                                            title = { Text("Layout Editor") },
+                                            navigationIcon = {
+                                                IconButton(onClick = { navController.navigateUp() }) {
+                                                    Icon(
+                                                        Icons.AutoMirrored.Default.ArrowBack,
+                                                        "Up"
+                                                    )
+                                                }
+                                            })
+                                    }) { padding ->
+                                        LayoutEditor(modifier = Modifier.padding(padding))
                                     }
                                 }
                             }

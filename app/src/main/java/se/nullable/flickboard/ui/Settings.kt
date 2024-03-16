@@ -52,6 +52,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.painterResource
@@ -93,6 +94,7 @@ import kotlin.random.Random
 @Composable
 fun SettingsHomePage(
     onNavigateToSection: (SettingsSection) -> Unit,
+    onNavigateToLayoutEditor: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val appSettings = LocalAppSettings.current
@@ -102,24 +104,40 @@ fun SettingsHomePage(
                 OnboardingPrompt()
             }
             items(appSettings.all, key = { it.key }) { section ->
-                Box(Modifier.clickable { onNavigateToSection(section) }) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(8.dp)
-                    ) {
-                        Icon(painterResource(section.icon), null)
-                        Text(
-                            section.label,
-                            Modifier
-                                .weight(1F)
-                                .padding(horizontal = 8.dp)
-                        )
-                        Icon(Icons.AutoMirrored.Default.ArrowForward, null)
-                    }
-                }
+                SettingsSectionLink(
+                    label = section.label,
+                    icon = painterResource(section.icon),
+                    onOpen = { onNavigateToSection(section) },
+                )
+            }
+            item {
+                SettingsSectionLink(
+                    label = "Layout editor - EXPERIMENTAL",
+                    icon = painterResource(R.drawable.baseline_keyboard_24),
+                    onOpen = onNavigateToLayoutEditor,
+                )
             }
         }
         SettingsKeyboardPreview()
+    }
+}
+
+@Composable
+fun SettingsSectionLink(label: String, icon: Painter, onOpen: () -> Unit) {
+    Box(Modifier.clickable(onClick = onOpen)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(8.dp)
+        ) {
+            Icon(icon, null)
+            Text(
+                label,
+                Modifier
+                    .weight(1F)
+                    .padding(horizontal = 8.dp)
+            )
+            Icon(Icons.AutoMirrored.Default.ArrowForward, null)
+        }
     }
 }
 
@@ -435,6 +453,7 @@ fun SettingsHomePreview() {
         Surface {
             SettingsHomePage(
                 onNavigateToSection = {},
+                onNavigateToLayoutEditor = {},
 //                modifier = Modifier.width(1000.dp)
             )
         }
