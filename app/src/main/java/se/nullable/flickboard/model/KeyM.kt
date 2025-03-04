@@ -43,7 +43,16 @@ data class AbstractLayout(
     // The 0 key in the number layout for instance
     val extra: Key? = null,
 ) {
-    fun toLayer() : Layer = TODO()
+    fun toLayer() : Layer = Layer(
+        keyRows = listOf(
+            listOf(
+                // TODO generic function to just do this to all of a key's elements
+                Direction.CENTER to topCenter?.topCenter,
+                Direction.BOTTOM to topCenter?.bottomCenter,
+                Direction.BOTTOM_RIGHT to topCenter?.bottomRight,
+            )
+        )
+    )
 }
 
 data class Layout(
