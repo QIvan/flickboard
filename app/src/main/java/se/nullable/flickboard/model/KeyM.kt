@@ -10,30 +10,30 @@ import java.text.BreakIterator
 import java.util.Locale
 
 data class Key(
-    val topCenter: Action?,
-    val topRight: Action?,
-    val centerLeft: Action?,
-    val centerCenter: Action?,
-    val centerRight: Action?,
-    val bottomLeft: Action?,
-    val bottomCenter: Action?,
-    val bottomRight: Action?,
+    val topCenter: Action? = null,
+    val topRight: Action? = null,
+    val centerLeft: Action? = null,
+    val centerCenter: Action? = null,
+    val centerRight: Action? = null,
+    val bottomLeft: Action? = null,
+    val bottomCenter: Action? = null,
+    val bottomRight: Action? = null,
 )
 
 data class AbstractLayout(
     // The 9 keys that make up a layout
-    val topLeft: Key?,
-    val topCenter: Key?,
-    val topRight: Key?,
-    val centerLeft: Key?,
-    val centerCenter: Key?,
-    val centerRight: Key?,
-    val bottomLeft: Key?,
-    val bottomCenter: Key?,
-    val bottomRight: Key?,
+    val topLeft: Key? = null,
+    val topCenter: Key? = null,
+    val topRight: Key? = null,
+    val centerLeft: Key? = null,
+    val centerCenter: Key? = null,
+    val centerRight: Key? = null,
+    val bottomLeft: Key? = null,
+    val bottomCenter: Key? = null,
+    val bottomRight: Key? = null,
     // An additional key that may be placed inside the spacebar
     // The 0 key in the number layout for instance
-    val extra: Key?,
+    val extra: Key? = null,
 ) {
     fun toLayer() : Layer = TODO()
 }
