@@ -30,7 +30,7 @@ data class Key(
     fun toKeyM() : KeyM = KeyM(
         actions = mapOf<Direction, Action?>(
             // TODO all directions obv.
-            Direction.CENTER to topCenter,
+            Direction.CENTER to centerCenter,
             Direction.BOTTOM to bottomCenter,
             Direction.BOTTOM_RIGHT to bottomRight,
         ).filter { (key, value) -> value != null } as Map<Direction, Action>
