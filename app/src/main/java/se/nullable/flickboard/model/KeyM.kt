@@ -54,7 +54,9 @@ data class AbstractLayout(
 ) {
     fun toLayer() : Layer = Layer(
         keyRows = listOf(
-            listOf(topLeft?.toKeyM()).filterNotNull()
+            listOf(topLeft, topCenter, topRight).map { it?.toKeyM() }.filterNotNull(),
+            listOf(centerLeft, centerCenter, centerRight).map { it?.toKeyM() }.filterNotNull(),
+            listOf(bottomLeft, bottomCenter, bottomRight).map { it?.toKeyM() }.filterNotNull(),
         )
     )
 }
