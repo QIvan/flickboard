@@ -22,15 +22,15 @@ data class Key(
 
 data class AbstractLayout(
     // The 9 keys that make up a layout
-    val topLeft: Key,
-    val topCenter: Key,
-    val topRight: Key,
-    val centerLeft: Key,
-    val centerCenter: Key,
-    val centerRight: Key,
-    val bottomLeft: Key,
-    val bottomCenter: Key,
-    val bottomRight: Key,
+    val topLeft: Key?,
+    val topCenter: Key?,
+    val topRight: Key?,
+    val centerLeft: Key?,
+    val centerCenter: Key?,
+    val centerRight: Key?,
+    val bottomLeft: Key?,
+    val bottomCenter: Key?,
+    val bottomRight: Key?,
     // An additional key that may be placed inside the spacebar
     // The 0 key in the number layout for instance
     val extra: Key?,
