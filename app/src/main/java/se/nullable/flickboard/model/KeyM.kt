@@ -10,14 +10,14 @@ import java.text.BreakIterator
 import java.util.Locale
 
 data class Key(
-    val topCenter: Action,
-    val topRight: Action,
-    val centerLeft: Action,
-    val centerCenter: Action,
-    val centerRight: Action,
-    val bottomLeft: Action,
-    val bottomCenter: Action,
-    val bottomRight: Action,
+    val topCenter: Action?,
+    val topRight: Action?,
+    val centerLeft: Action?,
+    val centerCenter: Action?,
+    val centerRight: Action?,
+    val bottomLeft: Action?,
+    val bottomCenter: Action?,
+    val bottomRight: Action?,
 )
 
 data class AbstractLayout(
