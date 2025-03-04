@@ -2,6 +2,7 @@ package se.nullable.flickboard.model
 
 import androidx.compose.ui.unit.Dp
 import se.nullable.flickboard.R
+import se.nullable.flickboard.model.layouts.KEY_SPACE
 import se.nullable.flickboard.model.layouts.MESSAGEASE_SYMBOLS_LAYER
 import se.nullable.flickboard.model.layouts.MINI_NUMBERS_SYMBOLS_LAYER
 import se.nullable.flickboard.util.HardLineBreakIterator
@@ -57,6 +58,7 @@ data class AbstractLayout(
             listOf(topLeft, topCenter, topRight).map { it?.toKeyM() }.filterNotNull(),
             listOf(centerLeft, centerCenter, centerRight).map { it?.toKeyM() }.filterNotNull(),
             listOf(bottomLeft, bottomCenter, bottomRight).map { it?.toKeyM() }.filterNotNull(),
+            listOf(extra).map { it?.toKeyM() }.filterNotNull() + KEY_SPACE.copy(colspan = 2),
         )
     )
 }
