@@ -2,8 +2,10 @@ package se.nullable.flickboard.model.layouts
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import se.nullable.flickboard.model.AbstractLayout
 import se.nullable.flickboard.model.Action
 import se.nullable.flickboard.model.Direction
+import se.nullable.flickboard.model.Key
 import se.nullable.flickboard.model.KeyM
 import se.nullable.flickboard.model.Layer
 import se.nullable.flickboard.model.Layout
@@ -171,7 +173,7 @@ val MESSAGEASE_SYMBOLS_LAYER = Layer(
     ),
 )
 
-fun messageaseNumericPhoneLayer(digits: String) = Layer(
+fun messageaseNumericPhoneLayerOrig(digits: String) = Layer(
     keyRows = listOf(
         listOf(
             KeyM(actions = mapOf(Direction.CENTER to Action.Text(digits[1].toString()))),
@@ -197,6 +199,18 @@ fun messageaseNumericPhoneLayer(digits: String) = Layer(
         ),
     ),
 )
+fun messageaseNumericPhoneLayer(digits: String) = AbstractLayout(
+    topLeft = Key(centerCenter = Action.Text(digits[1].toString())),
+    topCenter = Key(centerCenter = Action.Text(digits[2].toString())),
+    topRight = Key(centerCenter = Action.Text(digits[2].toString())),
+    centerLeft = Key(centerCenter = Action.Text(digits[3].toString())),
+    centerCenter = Key(centerCenter = Action.Text(digits[4].toString())),
+    centerRight = Key(centerCenter = Action.Text(digits[5].toString())),
+    bottomLeft = Key(centerCenter = Action.Text(digits[6].toString())),
+    bottomCenter = Key(centerCenter = Action.Text(digits[7].toString())),
+    bottomRight = Key(centerCenter = Action.Text(digits[8].toString())),
+    extra = Key(centerCenter = Action.Text(digits[0].toString())),
+).toLayer()
 
 fun messageaseNumericCalculatorLayer(digits: String) =
     messageaseNumericPhoneLayer(reorderDigitsForCalculatorLayout(digits))
