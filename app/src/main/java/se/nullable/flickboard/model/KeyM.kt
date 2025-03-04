@@ -9,6 +9,35 @@ import se.nullable.flickboard.util.flipIfBracket
 import java.text.BreakIterator
 import java.util.Locale
 
+data class Key(
+    val topCenter: Action,
+    val topRight: Action,
+    val centerLeft: Action,
+    val centerCenter: Action,
+    val centerRight: Action,
+    val bottomLeft: Action,
+    val bottomCenter: Action,
+    val bottomRight: Action,
+)
+
+data class AbstractLayout(
+    // The 9 keys that make up a layout
+    val topLeft: Key,
+    val topCenter: Key,
+    val topRight: Key,
+    val centerLeft: Key,
+    val centerCenter: Key,
+    val centerRight: Key,
+    val bottomLeft: Key,
+    val bottomCenter: Key,
+    val bottomRight: Key,
+    // An additional key that may be placed inside the spacebar
+    // The 0 key in the number layout for instance
+    val extra: Key?,
+) {
+    fun toLayer() : Layer = TODO()
+}
+
 data class Layout(
     val mainLayer: Layer,
     val locale: Locale = Locale.ENGLISH,
