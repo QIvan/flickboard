@@ -27,13 +27,14 @@ data class Key(
     val bottomCenter: Action? = null,
     val bottomRight: Action? = null,
 ) {
-    fun toKeyM() : KeyM = TODO()
-    // Direction.CENTER to topCenter?.topCenter,
-    // Direction.BOTTOM to topCenter?.bottomCenter,
-    // Direction.BOTTOM_RIGHT to topCenter?.bottomRight,
-    // mapOf(
-    //     // TODO generic function to just do this to all of a key's elements
-    // ).filter { it.second != null }
+    fun toKeyM() : KeyM = KeyM(
+        actions = mapOf<Direction, Action?>(
+            // TODO all directions obv.
+            Direction.CENTER to topCenter,
+            Direction.BOTTOM to bottomCenter,
+            Direction.BOTTOM_RIGHT to bottomRight,
+        ).filter { (key, value) -> value != null } as Map<Direction, Action>
+    )
 }
 
 data class AbstractLayout(
