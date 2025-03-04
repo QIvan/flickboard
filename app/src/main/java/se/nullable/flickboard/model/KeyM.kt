@@ -10,6 +10,14 @@ import java.text.BreakIterator
 import java.util.Locale
 
 data class Key(
+    // TODO make this a tree-like thing with a nested type?
+    // key.{top,center,bottom} = 
+    // top.{left,center,right}
+    // i.e. Key(
+    //     top = Direction(left = ..., center = ..., right = ...)
+    //     center = Direction(left = ..., center = ..., right = ...)
+    //     bottom = Direction(left = ..., center = ..., right = ...)
+    // )
     val topCenter: Action? = null,
     val topRight: Action? = null,
     val centerLeft: Action? = null,
