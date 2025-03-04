@@ -2,12 +2,22 @@ package se.nullable.flickboard.model.layouts
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import se.nullable.flickboard.model.AbstractLayout
 import se.nullable.flickboard.model.Action
 import se.nullable.flickboard.model.Direction
+import se.nullable.flickboard.model.Key
 import se.nullable.flickboard.model.KeyM
 import se.nullable.flickboard.model.Layer
 import se.nullable.flickboard.model.Layout
 import se.nullable.flickboard.ui.KeyboardLayoutPreview
+
+val DE_MESSAGEASE_ABSTRACT_LAYOUT = AbstractLayout(
+    topLeft = Key(
+        centerCenter = Action.Text("a"),
+        bottomCenter = Action.Text("ä"),
+        bottomRight = Action.Text("v"),
+    )
+)
 
 val DE_MESSAGEASE_MAIN_LAYER = Layer(
     keyRows = listOf(
