@@ -14,9 +14,9 @@ data class Key(
     // key.{top,center,bottom} = 
     // top.{left,center,right}
     // i.e. Key(
-    //     top = Direction(left = ..., center = ..., right = ...)
-    //     center = Direction(left = ..., center = ..., right = ...)
-    //     bottom = Direction(left = ..., center = ..., right = ...)
+    //     top = Row(left = ..., center = ..., right = ...)
+    //     center = Row(left = ..., center = ..., right = ...)
+    //     bottom = Row(left = ..., center = ..., right = ...)
     // )
     val topCenter: Action? = null,
     val topRight: Action? = null,
