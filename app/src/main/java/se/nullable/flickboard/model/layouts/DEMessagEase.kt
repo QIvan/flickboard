@@ -103,7 +103,7 @@ val DE_MESSAGEASE_MAIN_LAYER = Layer(
 )
 
 val DE_MESSAGEASE = Layout(
-    mainLayer = DE_MESSAGEASE_MAIN_LAYER,
+    mainLayer = DE_MESSAGEASE_ABSTRACT_LAYOUT.toLayer(),
     controlLayer = CONTROL_MESSAGEASE_LAYER,
 )
 
