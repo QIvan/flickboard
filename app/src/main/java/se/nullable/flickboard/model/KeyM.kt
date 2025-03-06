@@ -21,6 +21,7 @@ data class Key(
     // )
     val topCenter: Action? = null,
     val topRight: Action? = null,
+    val topLeft: Action? = null,
     val centerLeft: Action? = null,
     val centerCenter: Action? = null,
     val centerRight: Action? = null,
