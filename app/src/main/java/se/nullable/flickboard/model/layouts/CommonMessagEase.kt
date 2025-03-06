@@ -7,9 +7,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import se.nullable.flickboard.model.AbstractColumn
 import se.nullable.flickboard.model.Action
 import se.nullable.flickboard.model.CaseChangeDirection
 import se.nullable.flickboard.model.Direction
+import se.nullable.flickboard.model.Key
 import se.nullable.flickboard.model.KeyM
 import se.nullable.flickboard.model.Layer
 import se.nullable.flickboard.model.Layout
@@ -208,7 +210,26 @@ val CONTROL_MESSAGEASE_LAYER_ORIG =
             ),
         ),
     )
-val CONTROL_MESSAGEASE_LAYER = CONTROL_MESSAGEASE_LAYER_ORIG
+val CONTROL_MESSAGEASE_ABSTRACT = // CONTROL_MESSAGEASE_LAYER_ORIG
+    AbstractColumn(
+        top = Key(
+            center = Action.ToggleActiveLayer,
+            top = Action.AdjustCellHeight(amount = 1F),
+            right = Action.Settings,
+            bottomLeft = Action.SwitchLetterLayer(SearchDirection.Backwards),
+            bottom = Action.AdjustCellHeight(amount = -1F),
+            bottomRight = Action.SwitchLetterLayer(SearchDirection.Forwards),
+            shift = Key(
+                bottomLeft = Action.SwitchSystemKeyboard,
+                bottomRight = Action.SwitchSystemKeyboard,
+            ),
+        ),
+        // TODO
+        // holdAction = Action.ToggleNumbersLayer,
+
+    )
+val CONTROL_MESSAGEASE_LAYER = // CONTROL_MESSAGEASE_LAYER_ORIG
+    CONTROL_MESSAGEASE_ABSTRACT.toLayer()
 
 fun overlayMessageaseLayer(locale: Locale) = Layer(
     keyRows = listOf(
