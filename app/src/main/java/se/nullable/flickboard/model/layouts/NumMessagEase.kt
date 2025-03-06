@@ -200,16 +200,16 @@ fun messageaseNumericPhoneLayerOrig(digits: String) = Layer(
     ),
 )
 fun messageaseNumericPhoneLayer(digits: String) = AbstractLayout(
-    topLeft = Key(centerCenter = Action.Text(digits[1].toString())),
-    topCenter = Key(centerCenter = Action.Text(digits[2].toString())),
-    topRight = Key(centerCenter = Action.Text(digits[2].toString())),
-    centerLeft = Key(centerCenter = Action.Text(digits[3].toString())),
-    centerCenter = Key(centerCenter = Action.Text(digits[4].toString())),
-    centerRight = Key(centerCenter = Action.Text(digits[5].toString())),
-    bottomLeft = Key(centerCenter = Action.Text(digits[6].toString())),
-    bottomCenter = Key(centerCenter = Action.Text(digits[7].toString())),
-    bottomRight = Key(centerCenter = Action.Text(digits[8].toString())),
-    extra = Key(centerCenter = Action.Text(digits[0].toString())),
+    topLeft = Key(center = Action.Text(digits[1].toString())),
+    topCenter = Key(center = Action.Text(digits[2].toString())),
+    topRight = Key(center = Action.Text(digits[2].toString())),
+    centerLeft = Key(center = Action.Text(digits[3].toString())),
+    centerCenter = Key(center = Action.Text(digits[4].toString())),
+    centerRight = Key(center = Action.Text(digits[5].toString())),
+    bottomLeft = Key(center = Action.Text(digits[6].toString())),
+    bottomCenter = Key(center = Action.Text(digits[7].toString())),
+    bottomRight = Key(center = Action.Text(digits[8].toString())),
+    extra = Key(center = Action.Text(digits[0].toString())),
 ).toLayer()
 
 fun messageaseNumericCalculatorLayer(digits: String) =
