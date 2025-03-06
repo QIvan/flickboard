@@ -29,7 +29,6 @@ data class Key(
     val bottomCenter: Action? = null,
     val bottomRight: Action? = null,
     // The shifted variant of this key
-    // TODO actually implement
     val shift: Key? = null,
 ) {
     fun toKeyM() : KeyM = KeyM(
@@ -38,7 +37,8 @@ data class Key(
             Direction.CENTER to centerCenter,
             Direction.BOTTOM to bottomCenter,
             Direction.BOTTOM_RIGHT to bottomRight,
-        ).filter { (key, value) -> value != null } as Map<Direction, Action>
+        ).filter { (key, value) -> value != null } as Map<Direction, Action>,
+        shift = shift?.toKeyM(), // This could technically be recursive but at that point you'd have to try to break it
     )
 }
 
