@@ -27,6 +27,9 @@ data class Key(
     val bottomLeft: Action? = null,
     val bottomCenter: Action? = null,
     val bottomRight: Action? = null,
+    // The shifted variant of this key
+    // TODO actually implement
+    val shift: Key? = null,
 ) {
     fun toKeyM() : KeyM = KeyM(
         actions = mapOf<Direction, Action?>(
