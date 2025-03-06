@@ -13,59 +13,59 @@ import se.nullable.flickboard.ui.KeyboardLayoutPreview
 
 val DE_MESSAGEASE_ABSTRACT_LAYOUT = AbstractLayout(
     topLeft = Key(
-        centerCenter = Action.Text("a"),
-        bottomCenter = Action.Text("ä"),
+        center = Action.Text("a"),
+        bottom = Action.Text("ä"),
         bottomRight = Action.Text("v"),
     ),
     topCenter = Key(
-        centerCenter = Action.Text("n"),
-        bottomCenter = Action.Text("l"),
+        center = Action.Text("n"),
+        bottom = Action.Text("l"),
     ),
     topRight = Key(
-        centerCenter = Action.Text("i"),
+        center = Action.Text("i"),
         bottomLeft = Action.Text("x"),
     ),
     centerLeft = Key(
-        topCenter = Action.Text("ü"),
-        centerCenter = Action.Text("h"),
-        centerRight = Action.Text("k"),
-        bottomCenter = Action.Text("ö"),
+        top = Action.Text("ü"),
+        center = Action.Text("h"),
+        right = Action.Text("k"),
+        bottom = Action.Text("ö"),
     ),
     centerCenter = Key(
-        centerCenter = Action.Text("d"),
+        center = Action.Text("d"),
         topLeft = Action.Text("q"),
-        topCenter = Action.Text("u"),
+        top = Action.Text("u"),
         topRight = Action.Text("p"),
-        centerLeft = Action.Text("c"),
-        centerRight = Action.Text("b"),
+        left = Action.Text("c"),
+        right = Action.Text("b"),
         bottomLeft = Action.Text("g"),
-        bottomCenter = Action.Text("o"),
+        bottom = Action.Text("o"),
         bottomRight = Action.Text("j"),
     ),
     centerRight = Key(
-        centerCenter = Action.Text("r"),
-        centerLeft = Action.Text("m"),
+        center = Action.Text("r"),
+        left = Action.Text("m"),
     ),
     bottomLeft = Key(
-        centerCenter = Action.Text("t"),
+        center = Action.Text("t"),
         topRight = Action.Text("y"),
-        bottomCenter = Action.Text("ß"),
+        bottom = Action.Text("ß"),
         // TODO do it this way or a separate layout/layer for shifted?
-        shift = Key(bottomCenter = Action.Text("ẞ")),
+        shift = Key(bottom = Action.Text("ẞ")),
     ),
     bottomCenter = Key(
-        centerCenter = Action.Text("e"),
-        topCenter = Action.Text("w"),
-        centerRight = Action.Text("z"),
+        center = Action.Text("e"),
+        top = Action.Text("w"),
+        right = Action.Text("z"),
     ),
     bottomRight = Key(
-        centerCenter = Action.Text("s"),
+        center = Action.Text("s"),
         topLeft = Action.Text("f"),
     ),
 )
 // TODO do it this way or shift for each key individually?
 val DE_MESSAGE_LAYOUT_SHIFT = AbstractLayout(
-    bottomLeft = Key(bottomCenter = Action.Text("ẞ")),
+    bottomLeft = Key(bottom = Action.Text("ẞ")),
 )
 
 // TODO referenced in tests or whatever; remove
