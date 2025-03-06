@@ -33,8 +33,13 @@ data class Key(
 ) {
     fun toKeyM() : KeyM = KeyM(
         actions = mapOf(
-            // TODO all directions obv.
+            Direction.TOP_LEFT to topLeft,
+            Direction.TOP to topCenter,
+            Direction.TOP_RIGHT to topRight,
+            Direction.LEFT to centerLeft,
             Direction.CENTER to centerCenter,
+            Direction.RIGHT to centerRight,
+            Direction.BOTTOM_LEFT to bottomLeft,
             Direction.BOTTOM to bottomCenter,
             Direction.BOTTOM_RIGHT to bottomRight,
         )
