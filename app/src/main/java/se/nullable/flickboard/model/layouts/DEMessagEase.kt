@@ -16,94 +16,63 @@ val DE_MESSAGEASE_ABSTRACT_LAYOUT = AbstractLayout(
         centerCenter = Action.Text("a"),
         bottomCenter = Action.Text("ä"),
         bottomRight = Action.Text("v"),
-    )
-)
-
-val DE_MESSAGEASE_MAIN_LAYER = Layer(
-    keyRows = listOf(
-        listOf(
-            KeyM(
-                actions = mapOf(
-                    Direction.CENTER to Action.Text("a"),
-                    Direction.BOTTOM to Action.Text("ä"),
-                    Direction.BOTTOM_RIGHT to Action.Text("v"),
-                ),
-            ),
-            KeyM(
-                actions = mapOf(
-                    Direction.CENTER to Action.Text("n"),
-                    Direction.BOTTOM to Action.Text("l"),
-                ),
-            ),
-            KeyM(
-                actions = mapOf(
-                    Direction.CENTER to Action.Text("i"),
-                    Direction.BOTTOM_LEFT to Action.Text("x"),
-                ),
-            ),
-        ),
-        listOf(
-            KeyM(
-                actions = mapOf(
-                    Direction.TOP to Action.Text("ü"),
-                    Direction.CENTER to Action.Text("h"),
-                    Direction.RIGHT to Action.Text("k"),
-                    Direction.BOTTOM to Action.Text("ö"),
-                ),
-            ),
-            KeyM(
-                actions = mapOf(
-                    Direction.CENTER to Action.Text("d"),
-                    Direction.TOP_LEFT to Action.Text("q"),
-                    Direction.TOP to Action.Text("u"),
-                    Direction.TOP_RIGHT to Action.Text("p"),
-                    Direction.LEFT to Action.Text("c"),
-                    Direction.RIGHT to Action.Text("b"),
-                    Direction.BOTTOM_LEFT to Action.Text("g"),
-                    Direction.BOTTOM to Action.Text("o"),
-                    Direction.BOTTOM_RIGHT to Action.Text("j"),
-                ),
-            ),
-            KeyM(
-                actions = mapOf(
-                    Direction.CENTER to Action.Text("r"),
-                    Direction.LEFT to Action.Text("m"),
-                ),
-            ),
-        ),
-        listOf(
-            KeyM(
-                actions = mapOf(
-                    Direction.CENTER to Action.Text("t"),
-                    Direction.TOP_RIGHT to Action.Text("y"),
-                    Direction.BOTTOM to Action.Text("ß"),
-                ),
-                shift = KeyM(
-                    actions = mapOf(
-                        Direction.BOTTOM to Action.Text("ẞ"),
-                    ),
-                ),
-            ),
-            KeyM(
-                actions = mapOf(
-                    Direction.CENTER to Action.Text("e"),
-                    Direction.TOP to Action.Text("w"),
-                    Direction.RIGHT to Action.Text("z"),
-                ),
-            ),
-            KeyM(
-                actions = mapOf(
-                    Direction.CENTER to Action.Text("s"),
-                    Direction.TOP_LEFT to Action.Text("f"),
-                ),
-            ),
-        ),
-        listOf(KEY_SPACE),
+    ),
+    topCenter = Key(
+        centerCenter = Action.Text("n"),
+        bottomCenter = Action.Text("l"),
+    ),
+    topRight = Key(
+        centerCenter = Action.Text("i"),
+        bottomLeft = Action.Text("x"),
+    ),
+    centerLeft = Key(
+        topCenter = Action.Text("ü"),
+        centerCenter = Action.Text("h"),
+        centerRight = Action.Text("k"),
+        bottomCenter = Action.Text("ö"),
+    ),
+    centerCenter = Key(
+        centerCenter = Action.Text("d"),
+        topLeft = Action.Text("q"),
+        topCenter = Action.Text("u"),
+        topRight = Action.Text("p"),
+        centerLeft = Action.Text("c"),
+        centerRight = Action.Text("b"),
+        bottomLeft = Action.Text("g"),
+        bottomCenter = Action.Text("o"),
+        bottomRight = Action.Text("j"),
+    ),
+    centerRight = Key(
+        centerCenter = Action.Text("r"),
+        centerLeft = Action.Text("m"),
+    ),
+    bottomLeft = Key(
+        centerCenter = Action.Text("t"),
+        topRight = Action.Text("y"),
+        bottomCenter = Action.Text("ß"),
+        // TODO do it this way or a separate layout/layer for shifted?
+        shift = Key(bottomCenter = Action.Text("ẞ")),
+    ),
+    bottomCenter = Key(
+        centerCenter = Action.Text("e"),
+        topCenter = Action.Text("w"),
+        centerRight = Action.Text("z"),
+    ),
+    bottomRight = Key(
+        centerCenter = Action.Text("s"),
+        topLeft = Action.Text("f"),
     ),
 )
+// TODO do it this way or shift for each key individually?
+val DE_MESSAGE_LAYOUT_SHIFT = AbstractLayout(
+    bottomLeft = Key(bottomCenter = Action.Text("ẞ")),
+)
+
+// TODO referenced in tests or whatever; remove
+val DE_MESSAGEASE_MAIN_LAYER = DE_MESSAGEASE_ABSTRACT_LAYOUT.toLayer()
 
 val DE_MESSAGEASE = Layout(
-    mainLayer = DE_MESSAGEASE_ABSTRACT_LAYOUT.toLayer(),
+    mainLayer = DE_MESSAGEASE_MAIN_LAYER,
     controlLayer = CONTROL_MESSAGEASE_LAYER,
 )
 
