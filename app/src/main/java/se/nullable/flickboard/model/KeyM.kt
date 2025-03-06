@@ -47,6 +47,9 @@ data class Key(
     )
 }
 
+val EXTRA_KEY_WIDTH = 2
+val SPACE_KEY_WIDTH = 3
+
 data class AbstractLayout(
     // The 9 keys that make up a layout
     val topLeft: Key? = null,
@@ -67,7 +70,17 @@ data class AbstractLayout(
             listOf(topLeft, topCenter, topRight).map { it?.toKeyM() }.filterNotNull(),
             listOf(centerLeft, centerCenter, centerRight).map { it?.toKeyM() }.filterNotNull(),
             listOf(bottomLeft, bottomCenter, bottomRight).map { it?.toKeyM() }.filterNotNull(),
-            listOf(extra).map { it?.toKeyM() }.filterNotNull() + KEY_SPACE.copy(colspan = 2),
+            listOf(extra).map {
+                it?.toKeyM()
+                    ?.copy(colspan = EXTRA_KEY_WIDTH)
+            }.filterNotNull().let {
+                it + listOf(KEY_SPACE.copy(
+                    colspan = when (it) {
+                        emptyList<KeyM>() -> SPACE_KEY_WIDTH
+                        else -> SPACE_KEY_WIDTH - EXTRA_KEY_WIDTH
+                    }
+                ))
+            },
         )
     )
 }
