@@ -224,6 +224,9 @@ data class AbstractColumn(
     fun toLayer() : Layer = Layer(
         keyRows = listOf(
             listOf(top?.toKeyM() ?: emptyKeyM),
+            listOf(center?.toKeyM() ?: emptyKeyM),
+            listOf(bottom?.toKeyM() ?: emptyKeyM),
+            listOf(extra?.toKeyM() ?: emptyKeyM),
         )
     )
 }
