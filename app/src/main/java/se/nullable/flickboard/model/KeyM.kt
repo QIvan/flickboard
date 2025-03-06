@@ -19,14 +19,14 @@ data class Key(
     //     center = Row(left = ..., center = ..., right = ...)
     //     bottom = Row(left = ..., center = ..., right = ...)
     // )
-    val topCenter: Action? = null,
+    val top: Action? = null,
     val topRight: Action? = null,
     val topLeft: Action? = null,
-    val centerLeft: Action? = null,
-    val centerCenter: Action? = null,
-    val centerRight: Action? = null,
+    val left: Action? = null,
+    val center: Action? = null,
+    val right: Action? = null,
     val bottomLeft: Action? = null,
-    val bottomCenter: Action? = null,
+    val bottom: Action? = null,
     val bottomRight: Action? = null,
     // The shifted variant of this key
     val shift: Key? = null,
@@ -34,13 +34,13 @@ data class Key(
     fun toKeyM() : KeyM = KeyM(
         actions = mapOf(
             Direction.TOP_LEFT to topLeft,
-            Direction.TOP to topCenter,
+            Direction.TOP to top,
             Direction.TOP_RIGHT to topRight,
-            Direction.LEFT to centerLeft,
-            Direction.CENTER to centerCenter,
-            Direction.RIGHT to centerRight,
+            Direction.LEFT to left,
+            Direction.CENTER to center,
+            Direction.RIGHT to right,
             Direction.BOTTOM_LEFT to bottomLeft,
-            Direction.BOTTOM to bottomCenter,
+            Direction.BOTTOM to bottom,
             Direction.BOTTOM_RIGHT to bottomRight,
         )
             // Can't just filter null because Kotlin would not infer a non-null Type for whatever
