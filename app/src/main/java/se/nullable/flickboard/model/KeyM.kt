@@ -31,6 +31,7 @@ data class Key(
     // The shifted variant of this key
     val shift: Key? = null,
     val holdAction: Action? = null,
+    val fastActions: Key? = null,
 ) {
     fun toKeyM() : KeyM = KeyM(
         actions = mapOf(
@@ -51,6 +52,7 @@ data class Key(
             .toMap(),
         shift = shift?.toKeyM(), // This could technically be recursive but at that point you'd have to try to break it
         holdAction = holdAction,
+        fastActions = fastActions?.toKeyM()?.actions ?: emptyMap(),
     )
 }
 

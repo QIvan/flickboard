@@ -248,10 +248,10 @@ val CONTROL_MESSAGEASE_ABSTRACT = // CONTROL_MESSAGEASE_LAYER_ORIG
                 direction = SearchDirection.Forwards,
                 hidden = true,
             ),
-            // fastActions = mapOf(
-            //     Direction.LEFT to Action.FastDelete(direction = SearchDirection.Backwards),
-            //     Direction.RIGHT to Action.FastDelete(direction = SearchDirection.Forwards),
-            // ),
+            fastActions = Key(
+                left = Action.FastDelete(direction = SearchDirection.Backwards),
+                right = Action.FastDelete(direction = SearchDirection.Forwards),
+            ),
             holdAction = Action.Delete(
                 direction = SearchDirection.Forwards,
                 boundary = TextBoundary.Word,
