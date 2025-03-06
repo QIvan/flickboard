@@ -223,8 +223,7 @@ val CONTROL_MESSAGEASE_ABSTRACT = // CONTROL_MESSAGEASE_LAYER_ORIG
                 bottomLeft = Action.SwitchSystemKeyboard,
                 bottomRight = Action.SwitchSystemKeyboard,
             ),
-            // TODO
-            // holdAction = Action.ToggleNumbersLayer,
+            holdAction = Action.ToggleNumbersLayer,
         ),
         center = Key(
             center = Action.ToggleSelect,
@@ -249,15 +248,14 @@ val CONTROL_MESSAGEASE_ABSTRACT = // CONTROL_MESSAGEASE_LAYER_ORIG
                 direction = SearchDirection.Forwards,
                 hidden = true,
             ),
-            // TODO
             // fastActions = mapOf(
             //     Direction.LEFT to Action.FastDelete(direction = SearchDirection.Backwards),
             //     Direction.RIGHT to Action.FastDelete(direction = SearchDirection.Forwards),
             // ),
-            // holdAction = Action.Delete(
-            //     direction = SearchDirection.Forwards,
-            //     boundary = TextBoundary.Word,
-            // ),
+            holdAction = Action.Delete(
+                direction = SearchDirection.Forwards,
+                boundary = TextBoundary.Word,
+            ),
         ),
         extra = Key(
             center = Action.Enter(),
