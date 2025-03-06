@@ -75,10 +75,10 @@ data class AbstractLayout(
             listOf(topLeft, topCenter, topRight).map { it?.toKeyM() }.filterNotNull(),
             listOf(centerLeft, centerCenter, centerRight).map { it?.toKeyM() }.filterNotNull(),
             listOf(bottomLeft, bottomCenter, bottomRight).map { it?.toKeyM() }.filterNotNull(),
-            listOf(extra).map {
-                it?.toKeyM()
-                    ?.copy(colspan = EXTRA_KEY_WIDTH)
-            }.filterNotNull().let {
+            listOfNotNull(extra).map {
+                it.toKeyM()
+                    .copy(colspan = EXTRA_KEY_WIDTH)
+            }.let {
                 it + listOf(KEY_SPACE.copy(
                     colspan = when (it) {
                         emptyList<KeyM>() -> SPACE_KEY_WIDTH
