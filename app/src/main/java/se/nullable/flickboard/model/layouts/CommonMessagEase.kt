@@ -223,10 +223,54 @@ val CONTROL_MESSAGEASE_ABSTRACT = // CONTROL_MESSAGEASE_LAYER_ORIG
                 bottomLeft = Action.SwitchSystemKeyboard,
                 bottomRight = Action.SwitchSystemKeyboard,
             ),
+            // TODO
+            // holdAction = Action.ToggleNumbersLayer,
         ),
-        // TODO
-        // holdAction = Action.ToggleNumbersLayer,
-
+        center = Key(
+            center = Action.ToggleSelect,
+            topLeft = Action.Cut,
+            top = Action.Copy,
+            topRight = Action.Cut,
+            bottom = Action.Paste,
+            bottomLeft = Action.EnableVoiceMode,
+            bottomRight = Action.EnableVoiceMode,
+            shift = Key(
+                    center = Action.SelectAll,
+                    bottom = Action.OpenClipboardHistory,
+            ),
+        ),
+        bottom = Key(
+            center = Action.Delete(),
+            // Hide since it's not the primary way, but
+            // it's a nice bit of symmetry with the right-hand
+            // version.
+            left = Action.Delete(hidden = true),
+            right = Action.Delete(
+                direction = SearchDirection.Forwards,
+                hidden = true,
+            ),
+            // TODO
+            // fastActions = mapOf(
+            //     Direction.LEFT to Action.FastDelete(direction = SearchDirection.Backwards),
+            //     Direction.RIGHT to Action.FastDelete(direction = SearchDirection.Forwards),
+            // ),
+            // holdAction = Action.Delete(
+            //     direction = SearchDirection.Forwards,
+            //     boundary = TextBoundary.Word,
+            // ),
+        ),
+        extra = Key(
+            center = Action.Enter(),
+            topLeft = Action.OpenEmojiKeyboard(),
+            // Always enters a new line, rather than triggering special actions
+            top = Action.Text(
+                "\n",
+                visualOverride = Action.Enter().visual(null, null),
+                hidden = true,
+            ),
+            topRight = Action.OpenEmojiKeyboard(),
+            bottom = Action.ToggleZalgo,
+        ),
     )
 val CONTROL_MESSAGEASE_LAYER = // CONTROL_MESSAGEASE_LAYER_ORIG
     CONTROL_MESSAGEASE_ABSTRACT.toLayer()
