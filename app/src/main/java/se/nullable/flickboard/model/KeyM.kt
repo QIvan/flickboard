@@ -32,12 +32,17 @@ data class Key(
     val shift: Key? = null,
 ) {
     fun toKeyM() : KeyM = KeyM(
-        actions = mapOf<Direction, Action?>(
+        actions = mapOf(
             // TODO all directions obv.
             Direction.CENTER to centerCenter,
             Direction.BOTTOM to bottomCenter,
             Direction.BOTTOM_RIGHT to bottomRight,
-        ).filter { (key, value) -> value != null } as Map<Direction, Action>,
+        )
+            // Can't just filter null because Kotlin would not infer a non-null Type for whatever
+            // reason, so we need to do it this way
+            .map { (k, v) -> if (v == null) null else k to v }
+            .filterNotNull()
+            .toMap(),
         shift = shift?.toKeyM(), // This could technically be recursive but at that point you'd have to try to break it
     )
 }
