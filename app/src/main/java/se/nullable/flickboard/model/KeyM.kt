@@ -210,6 +210,23 @@ data class KeyM(
         transientShift = transientShift?.flipBrackets(),
     )
 }
+val emptyKeyM = KeyM(actions = emptyMap())
+
+// A single column that is 3 or 4 large
+data class AbstractColumn(
+    // The 3 top most keys
+    val top: Key? = null,
+    val center: Key? = null,
+    val bottom: Key? = null,
+    // The bottom-most key; i.e. enter
+    val extra: Key? = null,
+) {
+    fun toLayer() : Layer = Layer(
+        keyRows = listOf(
+            listOf(top?.toKeyM() ?: emptyKeyM),
+        )
+    )
+}
 
 sealed class Action {
     abstract val title: String
