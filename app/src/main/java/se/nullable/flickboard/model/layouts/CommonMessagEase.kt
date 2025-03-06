@@ -122,7 +122,7 @@ val OVERLAY_TOGGLE_SYMBOLS_MESSAGEASE_LAYER =
         ),
     )
 
-val CONTROL_MESSAGEASE_LAYER =
+val CONTROL_MESSAGEASE_LAYER_ORIG =
     Layer(
         keyRows = listOf(
             // pointer
@@ -208,6 +208,7 @@ val CONTROL_MESSAGEASE_LAYER =
             ),
         ),
     )
+val CONTROL_MESSAGEASE_LAYER = CONTROL_MESSAGEASE_LAYER_ORIG
 
 fun overlayMessageaseLayer(locale: Locale) = Layer(
     keyRows = listOf(
