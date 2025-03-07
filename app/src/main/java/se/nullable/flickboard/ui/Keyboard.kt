@@ -152,7 +152,7 @@ fun Keyboard(
                     .autoShift(layout.locale),
             )
         return mapOf(
-            ShiftState.Normal to layout.mainLayer
+            ShiftState.Normal to (layout.abstractLayout?.toLayer() ?: layout.mainLayer)
                 .mergeFallback(
                     overlay.mergeFallback(
                         mergedFullSizedNumericLayer.value,

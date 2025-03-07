@@ -103,6 +103,7 @@ data class Layout(
     val miniSymbolLayer: Layer = MINI_NUMBERS_SYMBOLS_LAYER,
     val digits: String = "0123456789",
     val textDirection: TextDirection = TextDirection.LeftToRight,
+    val abstractLayout: AbstractLayout? = null, // TODO make this the only way and make layer optional
 )
 
 data class Layer(val keyRows: List<List<KeyM>>) {
