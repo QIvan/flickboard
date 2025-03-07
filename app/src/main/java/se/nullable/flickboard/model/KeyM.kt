@@ -74,7 +74,7 @@ data class AbstractLayout(
     // The 0 key in the number layout for instance
     val extra: Key? = null,
 ) {
-    fun toLayer() : Layer = Layer(
+    fun toLayer(landscape: Boolean = false) : Layer = Layer(
         keyRows = listOf(
             listOf(topLeft, topCenter, topRight).map { it?.toKeyM() }.filterNotNull(),
             listOf(centerLeft, centerCenter, centerRight).map { it?.toKeyM() }.filterNotNull(),

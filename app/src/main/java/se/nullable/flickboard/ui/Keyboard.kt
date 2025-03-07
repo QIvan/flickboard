@@ -135,6 +135,8 @@ fun Keyboard(
             }
         }
 
+    val isLandscapeBool = LocalDisplayLimits.current?.isLandscape ?: false
+
     fun letterLayerByShiftState(layout: Layout): Map<ShiftState, Layer> {
         var overlay = overlayMessageaseLayer(layout.locale)
         if (enableAdvancedModifiers.value) {
@@ -152,7 +154,7 @@ fun Keyboard(
                     .autoShift(layout.locale),
             )
         return mapOf(
-            ShiftState.Normal to (layout.abstractLayout?.toLayer() ?: layout.mainLayer)
+            ShiftState.Normal to (layout.abstractLayout?.toLayer(isLandscapeBool) ?: layout.mainLayer)
                 .mergeFallback(
                     overlay.mergeFallback(
                         mergedFullSizedNumericLayer.value,
@@ -161,6 +163,7 @@ fun Keyboard(
                 )
                 .setShift(shift),
 
+            // TODO these too
             ShiftState.Shift to shift,
 
             // Don't shift numeric layer in caps lock
@@ -191,13 +194,13 @@ fun Keyboard(
             letterLayerByShiftState(secondaryLetterLayer.value.layout)
         }
     }
+    val isLandscape = rememberUpdatedState(isLandscapeBool)
     val controlLayer = remember {
         derivedStateOf {
-            layoutState.value.controlLayer
+            layoutState.value.controlLayout?.toLayer(isLandscapeBool)
                 ?.let { it.setShift(it.autoShift(layoutState.value.locale)) }
         }
     }
-    val isLandscape = rememberUpdatedState(LocalDisplayLimits.current?.isLandscape ?: false)
     var globalPosition: Offset by remember { mutableStateOf(Offset.Zero) }
     var activeKeyPosition: State<Offset> by remember { mutableStateOf(mutableStateOf(Offset.Zero)) }
     var pointerTrailRelativeToActiveKey: List<Offset> by remember {
