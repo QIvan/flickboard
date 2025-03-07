@@ -227,14 +227,18 @@ data class AbstractColumn(
     // The bottom-most key; i.e. enter
     val extra: Key? = null,
 ) {
-    fun toLayer() : Layer = Layer(
-        keyRows = listOf(
-            listOf(top?.toKeyM() ?: emptyKeyM),
-            listOf(center?.toKeyM() ?: emptyKeyM),
-            listOf(bottom?.toKeyM() ?: emptyKeyM),
-            listOf(extra?.toKeyM() ?: emptyKeyM),
+    fun toLayer(landscape: Boolean = false) : Layer {
+        fun makeRow(key: Key?): List<KeyM> = listOf(key?.toKeyM() ?: emptyKeyM)
+
+        return Layer(
+            keyRows = listOf(
+                makeRow(top),
+                makeRow(center),
+                makeRow(bottom),
+                makeRow(extra),
+            )
         )
-    )
+    }
 }
 
 sealed class Action {
