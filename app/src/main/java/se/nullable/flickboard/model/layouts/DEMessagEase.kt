@@ -72,8 +72,9 @@ val DE_MESSAGE_LAYOUT_SHIFT = AbstractLayout(
 val DE_MESSAGEASE_MAIN_LAYER = DE_MESSAGEASE_ABSTRACT_LAYOUT.toLayer()
 
 val DE_MESSAGEASE = Layout(
-    // mainLayer = DE_MESSAGEASE_MAIN_LAYER,
-    controlLayer = CONTROL_MESSAGEASE_LAYER,
+    mainLayer = DE_MESSAGEASE_MAIN_LAYER, // TODO make optional
+    // controlLayer = CONTROL_MESSAGEASE_LAYER,
+    controlLayout = CONTROL_MESSAGEASE_ABSTRACT,
     abstractLayout = DE_MESSAGEASE_ABSTRACT_LAYOUT,
 )
 

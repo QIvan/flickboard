@@ -99,6 +99,7 @@ data class Layout(
     val locale: Locale = Locale.ENGLISH,
     val shiftLayer: Layer = mainLayer.autoShift(locale),
     val controlLayer: Layer? = null,
+    val controlLayout: AbstractColumn? = null,
     val symbolLayer: Layer = MESSAGEASE_SYMBOLS_LAYER,
     val miniSymbolLayer: Layer = MINI_NUMBERS_SYMBOLS_LAYER,
     val digits: String = "0123456789",
