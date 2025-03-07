@@ -3,6 +3,7 @@ package se.nullable.flickboard.model
 import androidx.compose.ui.unit.Dp
 import se.nullable.flickboard.R
 import se.nullable.flickboard.model.layouts.KEY_SPACE
+import se.nullable.flickboard.model.layouts.KEY_SPACE_ABSTRACT
 import se.nullable.flickboard.model.layouts.MESSAGEASE_SYMBOLS_LAYER
 import se.nullable.flickboard.model.layouts.MINI_NUMBERS_SYMBOLS_LAYER
 import se.nullable.flickboard.util.HardLineBreakIterator
@@ -32,6 +33,7 @@ data class Key(
     val shift: Key? = null,
     val holdAction: Action? = null,
     val fastActions: Key? = null,
+    val colspan: Int = 1,
 ) {
     fun toKeyM() : KeyM = KeyM(
         actions = mapOf(
@@ -241,8 +243,8 @@ data class AbstractColumn(
         return Layer(
             keyRows = listOf(
                 makeLandscapeAwareRow(top, null),
-                makeLandscapeAwareRow(center, null),
-                makeLandscapeAwareRow(bottom, extra),
+                makeLandscapeAwareRow(center, extra),
+                makeLandscapeAwareRow(bottom, KEY_SPACE_ABSTRACT), // TODO needs to be wider
             ) + optionalRow(!landscape, extra)
         )
     }

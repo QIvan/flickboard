@@ -21,18 +21,18 @@ import se.nullable.flickboard.model.TextBoundary
 import se.nullable.flickboard.ui.KeyboardLayoutPreview
 import java.util.Locale
 
-val KEY_SPACE = KeyM(
-    actions = mapOf(
-        Direction.CENTER to Action.Space,
-        Direction.LEFT to Action.Jump(direction = SearchDirection.Backwards),
-        Direction.RIGHT to Action.Jump(direction = SearchDirection.Forwards),
-    ),
-    fastActions = mapOf(
-        Direction.LEFT to Action.Jump(direction = SearchDirection.Backwards),
-        Direction.RIGHT to Action.Jump(direction = SearchDirection.Forwards),
+val KEY_SPACE_ABSTRACT = Key(
+    center = Action.Space,
+    left = Action.Jump(direction = SearchDirection.Backwards),
+    right = Action.Jump(direction = SearchDirection.Forwards),
+    fastActions = Key(
+        left = Action.Jump(direction = SearchDirection.Backwards),
+        right = Action.Jump(direction = SearchDirection.Forwards),
     ),
     colspan = 3,
 )
+
+val KEY_SPACE = KEY_SPACE_ABSTRACT.toKeyM()
 
 fun spacer(width: Dp) =
     listOf(KeyM(actions = emptyMap(), fixedWidth = width, rendered = false)).let { row ->
