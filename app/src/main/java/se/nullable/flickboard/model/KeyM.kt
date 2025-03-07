@@ -228,15 +228,22 @@ data class AbstractColumn(
     val extra: Key? = null,
 ) {
     fun toLayer(landscape: Boolean = false) : Layer {
-        fun makeRow(key: Key?): List<KeyM> = listOf(key?.toKeyM() ?: emptyKeyM)
-        fun optionalExtra(exists: Boolean): List<List<KeyM>> = if (exists) listOf(makeRow(extra)) else listOf<List<KeyM>>()
+        fun makeRow(key: Key?) = listOf(key?.toKeyM() ?: emptyKeyM)
+        fun optionalColumn(exists: Boolean, key: Key?): List<KeyM> = if (exists) makeRow(key) else listOf<KeyM>()
+        fun optionalRow(exists: Boolean, key: Key?): List<List<KeyM>> = listOf(optionalColumn(exists, key))
+        fun makeRowWithOptionalColumn(
+            columnExists: Boolean,
+            left: Key?,
+            right: Key?,
+        ): List<KeyM> = makeRow(left) + optionalColumn(columnExists, right)
+        fun makeLandscapeAwareRow(left: Key?, right: Key?) = makeRowWithOptionalColumn(landscape, left, right)
 
         return Layer(
             keyRows = listOf(
-                makeRow(top),
-                makeRow(center),
-                makeRow(bottom),
-            ) + optionalExtra(!landscape)
+                makeLandscapeAwareRow(top, null),
+                makeLandscapeAwareRow(center, null),
+                makeLandscapeAwareRow(bottom, extra),
+            ) + optionalRow(!landscape, extra)
         )
     }
 }
