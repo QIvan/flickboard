@@ -76,24 +76,34 @@ data class AbstractLayout(
     // The 0 key in the number layout for instance
     val extra: Key? = null,
 ) {
-    fun toLayer(landscape: Boolean = false) : Layer = Layer(
-        keyRows = listOf(
-            listOf(topLeft, topCenter, topRight).map { it?.toKeyM() }.filterNotNull(),
-            listOf(centerLeft, centerCenter, centerRight).map { it?.toKeyM() }.filterNotNull(),
-            listOf(bottomLeft, bottomCenter, bottomRight).map { it?.toKeyM() }.filterNotNull(),
-            listOfNotNull(extra).map {
-                it.toKeyM()
-                    .copy(colspan = EXTRA_KEY_WIDTH)
-            }.let {
-                it + listOf(KEY_SPACE.copy(
-                    colspan = when (it) {
-                        emptyList<KeyM>() -> SPACE_KEY_WIDTH
-                        else -> SPACE_KEY_WIDTH - EXTRA_KEY_WIDTH
-                    }
-                ))
-            },
+    fun toLayer(landscape: Boolean = false) : Layer {
+        fun sizedSpacebarFor(key: List<KeyM>) = KEY_SPACE.copy(
+            colspan = when (key) {
+                emptyList<KeyM>() -> SPACE_KEY_WIDTH
+                else -> SPACE_KEY_WIDTH - EXTRA_KEY_WIDTH
+            }
         )
-    )
+        val optionalSpaceRow =
+            if (landscape)
+                listOf()
+            else
+                listOf(
+                    listOfNotNull(extra).map {
+                        it.toKeyM()
+                            .copy(colspan = EXTRA_KEY_WIDTH)
+                    }.let {
+                        it + listOf(sizedSpacebarFor(it))
+                    }
+                )
+
+        return Layer(
+            keyRows = listOf(
+                listOf(topLeft, topCenter, topRight).map { it?.toKeyM() }.filterNotNull(),
+                listOf(centerLeft, centerCenter, centerRight).map { it?.toKeyM() }.filterNotNull(),
+                listOf(bottomLeft, bottomCenter, bottomRight).map { it?.toKeyM() }.filterNotNull(),
+            ) + optionalSpaceRow
+        )
+    }
 }
 
 data class Layout(
