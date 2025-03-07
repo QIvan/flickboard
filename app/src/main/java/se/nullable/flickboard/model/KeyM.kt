@@ -229,14 +229,14 @@ data class AbstractColumn(
 ) {
     fun toLayer(landscape: Boolean = false) : Layer {
         fun makeRow(key: Key?): List<KeyM> = listOf(key?.toKeyM() ?: emptyKeyM)
+        val optionalExtra: List<List<KeyM>> = if (!landscape) listOf(makeRow(extra)) else listOf<List<KeyM>>()
 
         return Layer(
             keyRows = listOf(
                 makeRow(top),
                 makeRow(center),
                 makeRow(bottom),
-                makeRow(extra),
-            )
+            ) + optionalExtra
         )
     }
 }
