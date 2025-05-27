@@ -226,13 +226,16 @@ sealed class Action {
 
     data class FastDelete(
         val direction: SearchDirection,
+        val hidden: Boolean = false,
         val boundary: TextBoundary = TextBoundary.Character
     ) : Action() {
         override fun visual(
             modifier: ModifierState?,
             modifierSettings: ModifierSettings?
-        ): ActionVisual =
-            ActionVisual.Icon(R.drawable.baseline_backspace_24)
+        ): ActionVisual = when {
+            hidden -> ActionVisual.None
+            else -> ActionVisual.Icon(R.drawable.baseline_backspace_24)
+        }
 
         override val title: String = "Fast Delete"
         override val description: String =
