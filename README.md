@@ -32,15 +32,21 @@ certificate matches the following SHA-256 digest:
 `51612a908aaf90aff66d1260a01992b3dde73a3ee3a94069412be2012272020f`.
 This should also match the digest listed at [natkr.com](https://natkr.com/flickboard/certificate/).
 
-You can also build it yourself, by running the following on a computer that is connected to your
+You can also build it yourself, by cloning the source code
+
+```bash
+git clone https://codeberg.org/natkr/flickboard.git
+cd flickboard
+git submodule update --init
+```
+installing [Android SDK] and running the following on a computer that is connected to your
 phone:
 
 ```bash
 $ ./gradlew :app:installPlainDebug
 ```
 
-This requires the phone to have USB debugging enabled, and your computer to have the [Android SDK]
-installed.
+This requires the phone to have USB debugging enabled.
 
 ## What does it look like?
 
