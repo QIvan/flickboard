@@ -4,6 +4,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.unit.Dp
 import se.nullable.flickboard.R
+import se.nullable.flickboard.model.layouts.KEY_MINI_CONTROL_ENTER
+import se.nullable.flickboard.model.layouts.KEY_SPACE
 import se.nullable.flickboard.model.layouts.MESSAGEASE_SYMBOLS_LAYER
 import se.nullable.flickboard.model.layouts.MINI_NUMBERS_SYMBOLS_LAYER
 import se.nullable.flickboard.ui.settings.ModifierBehaviourOption
@@ -24,16 +26,33 @@ data class Layout(
     val textDirection: TextDirection = TextDirection.LeftToRight,
 )
 
+// Exhausts both iterables when iterating over the pairs, padding the shorter with null.
+fun <T, U> Iterable<T>.exhaustiveZip(other: Iterable<U>): Iterable<Pair<T?, U?>> {
+    val a = this.iterator()
+    val b = other.iterator()
+    val result = ArrayList<Pair<T?, U?>>()
+    while (a.hasNext() || b.hasNext()) {
+        val av = if (a.hasNext()) a.next() else null
+        val bv = if (b.hasNext()) b.next() else null
+        result.add(Pair(av, bv))
+    }
+    return result
+}
+
 data class Layer(val keyRows: List<List<KeyM>>) {
     private inline fun zipKeys(other: Layer, f: (KeyM, KeyM) -> KeyM): Layer =
         copy(
-            keyRows = keyRows.zip(other.keyRows) { thisRow, otherRow ->
-                thisRow.zip(otherRow) { thisKey, otherKey ->
-                    f(thisKey, otherKey)
+            // Zip stops when the shortest sequence stops, truncating the row of the longer layer.
+            keyRows = keyRows.zip(other.keyRows).map { rowPair: Pair<List<KeyM>, List<KeyM>> ->
+                rowPair.first.exhaustiveZip(rowPair.second).map { keyPair: Pair<KeyM?, KeyM?> ->
+                    when {
+                        keyPair.first == null -> keyPair.second
+                        keyPair.second == null -> keyPair.first
+                        else -> f(keyPair.first!!, keyPair.second!!)
+                    } as KeyM
                 }
             },
         )
-
 
     fun mergeFallback(fallback: Layer?, holdForFallback: Boolean = false): Layer =
         if (fallback != null) {
@@ -74,6 +93,29 @@ data class Layer(val keyRows: List<List<KeyM>>) {
                 enableHiddenActions = enableHiddenActions,
             )
         }
+
+    // Combines adjacent keys of the same type into one key.
+    // Equivalent Clojure: (reduce (fn [acc number] (if (not= (last acc) number) (conj acc number) acc)) [] [1 2 2 4])
+    // Evaluates to [1 2 4]
+    fun collapseKeys(): Layer =
+        copy(keyRows = keyRows.map { row: List<KeyM> ->
+            row.fold(listOf<KeyM>()) { newRow, key ->
+                when {
+                    newRow.size == 0 -> newRow + key
+                    key.actions[Direction.CENTER] == newRow.last().actions[Direction.CENTER] ->
+                        newRow.slice(0..newRow.lastIndex-1) + newRow.last().mergeFallback(key, false)
+                    else -> newRow + key }
+
+            }
+        }
+    )
+    fun addBottomMiniControl(miniControlKey: KeyM): Layer =
+        copy(keyRows = keyRows.subList(0, 3).plusElement(
+                keyRows[3].map { if (it.colspan > 1) it.copy(colspan = it.colspan-1) else it }.plus(
+                    miniControlKey
+                ))
+        )
+
 
     companion object {
         val empty = Layer(

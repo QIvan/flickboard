@@ -39,6 +39,7 @@ import kotlinx.coroutines.delay
 import se.nullable.flickboard.model.Action
 import se.nullable.flickboard.model.ActionClass
 import se.nullable.flickboard.model.ActionVisual
+import se.nullable.flickboard.model.Direction
 import se.nullable.flickboard.model.Gesture
 import se.nullable.flickboard.model.KeyM
 import se.nullable.flickboard.model.KeyboardState
@@ -51,6 +52,8 @@ import se.nullable.flickboard.model.layouts.CONTROL_MESSAGEASE_LAYER_DUAL_SIDED_
 import se.nullable.flickboard.model.layouts.CONTROL_MESSAGEASE_LAYER_MINI_NUMBERS_OVERLAY
 import se.nullable.flickboard.model.layouts.CONTROL_MESSAGEASE_LAYER_REVERSE_BACKWARDS_OVERLAY
 import se.nullable.flickboard.model.layouts.EN_MESSAGEASE
+import se.nullable.flickboard.model.layouts.KEY_MINI_CONTROL_BACKSPACE
+import se.nullable.flickboard.model.layouts.KEY_MINI_CONTROL_ENTER
 import se.nullable.flickboard.model.layouts.OVERLAY_ADVANCED_MODIFIERS_MESSAGEASE_LAYER
 import se.nullable.flickboard.model.layouts.OVERLAY_LONG_SWIPE_LAYER
 import se.nullable.flickboard.model.layouts.OVERLAY_TOGGLE_SYMBOLS_MESSAGEASE_LAYER
@@ -100,6 +103,7 @@ fun Keyboard(
     }
     val landscapeSplit = appSettings.landscapeSplit.state
     val landscapeControlSection = appSettings.landscapeControlSection.state
+    val controlSection = appSettings.controlSection.state
     val numericLayer = appSettings.numericLayer.state
     val secondaryLetterLayer = appSettings.secondaryLetterLayer.state
     val handedness = appSettings.handedness.state
@@ -173,7 +177,8 @@ fun Keyboard(
                         holdForFallback = true,
                     ),
                 )
-                .setShift(shift),
+                .setShift(shift)
+                .collapseKeys(),
 
             ShiftState.Shift to shift,
 
@@ -290,33 +295,39 @@ fun Keyboard(
                 }
                 val controlSection = when {
                     isLandscape.value -> landscapeControlSection.value
-                    else -> ControlSectionOption.Single
+                    else -> controlSection.value
                 }
                 listOfNotNull(
                     activeControlLayer.takeIf { controlSection == ControlSectionOption.DoubleOutside },
+                    // Left half main keyboard.
                     when (enabledLayers.value) {
                         EnabledLayers.All -> mergedFullSizedNumericLayer.value
                         EnabledLayers.AllMiniNumbers -> mergedMiniNumericLayer.value
                         EnabledLayers.DoubleLetters -> secondaryLettersLayersByShiftState.value[modifierState.shift]!!
                         else -> null
-                    },
+                    }.let { if (it != null && controlSection == ControlSectionOption.BottomMiniControl)
+                        it.addBottomMiniControl(KEY_MINI_CONTROL_BACKSPACE) else it },
                     activeControlLayer.takeIf { controlSection == ControlSectionOption.DoubleInside },
                     when {
                         !isLandscape.value -> null
                         splitWidth.value > 0.01.dp -> spacer(splitWidth.value)
                         else -> null
                     },
-                    activeControlLayer.takeUnless { controlSection == ControlSectionOption.DoubleOutside },
+                    // Middle section.
+                    activeControlLayer.takeUnless { (controlSection == ControlSectionOption.DoubleOutside) or
+                            (controlSection == ControlSectionOption.BottomMiniControl) },
                     when (enabledLayers.value) {
                         EnabledLayers.AllMiniNumbersMiddle -> mergedMiniNumericLayer.value
                         else -> null
                     },
+                    // Right half main keyboard.
                     when (enabledLayers.value) {
                         EnabledLayers.Numbers -> mergedFullSizedNumericLayer.value
                         EnabledLayers.Letters, EnabledLayers.DoubleLetters, EnabledLayers.All,
                         EnabledLayers.AllMiniNumbers, EnabledLayers.AllMiniNumbersMiddle,
                         EnabledLayers.AllMiniNumbersOpposite -> activeLayer
-                    },
+                    }.let { if (controlSection == ControlSectionOption.BottomMiniControl)
+                        it.addBottomMiniControl(KEY_MINI_CONTROL_ENTER) else it },
                     when (enabledLayers.value) {
                         EnabledLayers.AllMiniNumbersOpposite -> mergedMiniNumericLayer.value
                         else -> null

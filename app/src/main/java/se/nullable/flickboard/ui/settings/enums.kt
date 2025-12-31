@@ -189,6 +189,7 @@ enum class ControlSectionOption(override val label: String) : Labeled {
     Single("Single"),
     DoubleInside("Double (inside)"),
     DoubleOutside("Double (outside)"),
+    BottomMiniControl(label = "Mini bottom controls")
 }
 
 enum class ModifierBehaviourOption(override val label: String) : Labeled {

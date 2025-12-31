@@ -33,6 +33,50 @@ val KEY_SPACE = KeyM(
     colspan = 3,
 )
 
+val KEY_MINI_CONTROL_ENTER = KeyM(
+    actions = mapOf(
+        Direction.CENTER to Action.Enter(),
+        // Always enters a new line, rather than triggering special actions
+        Direction.TOP to Action.Text(
+            "\n",
+            visualOverride = Action.Enter().visual(KeyboardState.ShowAll),
+            hidden = { state -> !state.hasEnterOverride },
+        ),
+        Direction.TOP_RIGHT to Action.OpenEmojiKeyboard(),
+        Direction.RIGHT to Action.Redo,
+        Direction.BOTTOM_RIGHT to Action.ToggleZalgo,
+        Direction.BOTTOM to Action.Paste,
+        Direction.BOTTOM_LEFT to Action.ToggleNumbersLayer,
+        Direction.LEFT to Action.Undo,
+        Direction.TOP_LEFT to Action.Cut,
+        ),
+    )
+
+val KEY_MINI_CONTROL_BACKSPACE = KeyM(
+    actions = mapOf(
+            Direction.CENTER to Action.Delete(),
+            Direction.TOP to Action.Settings,
+            // Hide since it's not the primary way, but
+            // it's a nice bit of symmetry with the right-hand
+            // version.
+            Direction.LEFT to Action.Delete(hidden = true),
+            Direction.RIGHT to Action.Delete(
+                direction = SearchDirection.Forwards,
+                hidden = true,
+            ),
+        ),
+        fastActions = mapOf(
+            Direction.LEFT to Action.FastDelete(direction = SearchDirection.Backwards),
+            Direction.RIGHT to Action.FastDelete(direction = SearchDirection.Forwards),
+        ),
+        holdAction = Action.Delete(
+            direction = SearchDirection.Forwards,
+            boundary = TextBoundary.Word,
+        ),
+    )
+
+
+
 fun spacer(width: Dp) =
     listOf(KeyM(actions = emptyMap(), fixedWidth = width, rendered = false)).let { row ->
         Layer(

@@ -192,6 +192,14 @@ class AppSettings(val ctx: SettingsContext) {
         previewOverride = { Text(it.description) },
     )
 
+    val controlSection = Setting.Enum(
+        key = "controlSection",
+        label = "Control section",
+        defaultValue = ControlSectionOption.Single,
+        options = listOf(ControlSectionOption.Single, ControlSectionOption.BottomMiniControl),
+        tryEnumValueOfT = { tryEnumValueOf<ControlSectionOption>(it) },
+        ctx = ctx,
+    )
 
     val landscapeLocation = Setting.FloatSlider(
         key = "landscapeLocation",
@@ -799,6 +807,7 @@ class AppSettings(val ctx: SettingsContext) {
                     enabledLayersLandscape,
                     handedness,
                     invertSwipeDelete,
+                    controlSection,
                     keyHeight,
                     keyboardMargin,
                     landscapeLocation,
