@@ -370,4 +370,6 @@
     <string name="setting_pointerTrailRenderer_desc">Kan förbättra eller försämra renderingsprestandan, beroende på din enhet.\nDet här alternativet är tillfälligt, vänligen rapportera ett fel om det förbättrar något genom att ändra detta!</string>
     <string name="pointerTrailRenderer_deferred">Fördröjd</string>
     <string name="pointerTrailRenderer_eager">Ivrig</string>
+    <string name="setting_backAndForthSwipeBehaviour">Fram-och-tillbaka svepbeteende</string>
+    <string name="modifierBehaviourOption_duplicate">Utför åtgärden två gånger</string>
 </resources>
