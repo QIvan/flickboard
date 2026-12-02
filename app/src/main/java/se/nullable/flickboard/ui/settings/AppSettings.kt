@@ -322,6 +322,14 @@ object AppSettings {
         defaultValue = true,
     )
 
+    val symbolOpacity = SettingMeta.FloatSlider(
+        key = "symbolOpacity",
+        label = R.string.setting_symbolOpacity,
+        defaultValue = 0.4F,
+        range = 0F..1F,
+        render = SettingMeta.FloatSlider.Companion::percentage,
+    )
+
     val enableToggleShowSymbolsGesture = SettingMeta.Bool(
         key = "enableToggleShowSymbolsGesture",
         label = R.string.setting_enableToggleShowSymbolsGesture,
@@ -648,6 +656,15 @@ object AppSettings {
         defaultValue = true,
     )
 
+    val hapticFeedbackTypes = SettingMeta.EnumList(
+        key = "hapticFeedbackTypes",
+        label = R.string.setting_hapticFeedbackTypes,
+        defaultValue = listOf(HapticFeedbackType.Vibration),
+        options = HapticFeedbackType.entries,
+        tryEnumValueOfT = ::tryEnumValueOf,
+        writePreviewSettings = {},
+    )
+
     val enableVisualFeedback = SettingMeta.Bool(
         key = "enableVisualFeedback",
         label = R.string.setting_enableVisualFeedback,
@@ -854,6 +871,7 @@ object AppSettings {
                 settings = listOf(
                     showLetters,
                     showSymbols,
+                    symbolOpacity,
                     enableToggleShowSymbolsGesture,
                     showNumbers,
                     enableHiddenActions,
@@ -902,6 +920,7 @@ object AppSettings {
                 settings = listOf(
                     enableHapticFeedbackOnGestureStart,
                     enableHapticFeedbackOnGestureSuccess,
+                    hapticFeedbackTypes,
                     enableVisualFeedback,
                     visualFeedbackInvertColourScheme,
                     enablePointerTrail,

@@ -65,6 +65,7 @@
     <string name="setting_showLetters_desc">Can also be toggled by swiping up from spacebar</string>
     <string name="setting_showSymbols">Show symbols</string>
     <string name="setting_showSymbols_desc">Can also be toggled by swiping up-then-down from spacebar</string>
+    <string name="setting_symbolOpacity">Symbol opacity</string>
     <string name="setting_enableToggleShowSymbolsGesture">Enable toggle show symbols/letters gestures</string>
     <string name="setting_showNumbers">Show numbers</string>
     <string name="setting_enableHiddenActions">Enable hidden actions</string>
@@ -115,8 +116,9 @@
     <string name="setting_circleDiscontinuityThreshold_desc">How much a circle\'s angle is allowed to jump</string>
     <string name="setting_circleAngleThreshold">Circle angle threshold</string>
     <string name="setting_circleAngleThreshold_desc">How full the circle must be to be detected</string>
-    <string name="setting_enableHapticFeedbackOnGestureStart">Vibrate on gesture start</string>
-    <string name="setting_enableHapticFeedback">Vibrate on gesture finish</string>
+    <string name="setting_enableHapticFeedbackOnGestureStart">Haptic feedback on gesture start</string>
+    <string name="setting_enableHapticFeedback">Haptic feedback on gesture finish</string>
+    <string name="setting_hapticFeedbackTypes">Feedback types</string>
     <string name="setting_enableVisualFeedback">Highlight taken actions</string>
     <string name="setting_disableVisualFeedbackForPasswords">Disable visual feedback (and pointer trails) for password fields</string>
     <string name="setting_visualFeedbackInvertColourScheme">Make visual highlight extra prominent</string>
@@ -235,6 +237,9 @@
 
     <string name="pointerTrailRenderer_deferred">Deferred</string>
     <string name="pointerTrailRenderer_eager">Eager</string>
+
+    <string name="hapticFeedbackTypes_vibration">Vibration</string>
+    <string name="hapticFeedbackTypes_audio">Audio</string>
 
     <string name="letterLayerOption_arabic">Arabic (MessagEase)</string>
     <string name="letterLayerOption_bulgarianHlonrno">Bulgarian (hlonrno)</string>
