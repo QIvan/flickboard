@@ -58,8 +58,8 @@
     <string name="setting_gestureRecognizer">Gestigenkänningsmotor</string>
     <string name="setting_circleJaggednessThreshold">Gräns för cirkelkantighet</string>
     <string name="setting_circleAngleThreshold">Gräns för cirkelvinkel</string>
-    <string name="setting_enableHapticFeedbackOnGestureStart">Vibrera vid påbörjad gest</string>
-    <string name="setting_enableHapticFeedback">Vibrera vid avslutad gest</string>
+    <string name="setting_enableHapticFeedbackOnGestureStart">Haptisk feedback vid geststart</string>
+    <string name="setting_enableHapticFeedback">Haptisk feedback vid avslutad gest</string>
     <string name="setting_enableVisualFeedback">Markera använt kommando</string>
     <string name="setting_disableVisualFeedbackForPasswords">Avaktivera visuell feedback (och pekarspår) för lösenord</string>
     <string name="setting_visualFeedbackInvertColourScheme">Extra tydliga visuell markeringar</string>
@@ -372,4 +372,8 @@
     <string name="pointerTrailRenderer_eager">Ivrig</string>
     <string name="setting_backAndForthSwipeBehaviour">Fram-och-tillbaka svepbeteende</string>
     <string name="modifierBehaviourOption_duplicate">Utför åtgärden två gånger</string>
+    <string name="setting_symbolOpacity">Symbolopacitet</string>
+    <string name="setting_hapticFeedbackTypes">Feedbacktyper</string>
+    <string name="hapticFeedbackTypes_vibration">Vibration</string>
+    <string name="hapticFeedbackTypes_audio">Ljud</string>
 </resources>
