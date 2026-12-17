@@ -366,8 +366,8 @@
     <string name="action_toggleActiveLayer_desc">Växlar bokstavs- och siffersidorna. Siffror kan också skrivas genom att hålla in bokstaven på samma plats.</string>
     <string name="credits_layouts">Layoutbidrag av</string>
     <string name="link_translate">Hjälp Översättningen på Codeberg</string>
-    <string name="setting_pointerTrailRenderer">Pekarspår rendrare</string>
-    <string name="setting_pointerTrailRenderer_desc">Kan förbättra eller försämra renderingsprestandan, beroende på din enhet.\nDet här alternativet är tillfälligt, vänligen rapportera ett fel om det förbättrar något genom att ändra detta!</string>
+    <string name="setting_pointerTrailRenderer">Renderare för pekarspår</string>
+    <string name="setting_pointerTrailRenderer_desc">Kan förbättra eller försämra renderingsprestandan, beroende på din enhet.\nDet här alternativet är tillfälligt, vänligen rapportera en bugg om det förbättrar något att ändra detta!</string>
     <string name="pointerTrailRenderer_deferred">Fördröjd</string>
     <string name="pointerTrailRenderer_eager">Ivrig</string>
     <string name="setting_backAndForthSwipeBehaviour">Fram-och-tillbaka svepbeteende</string>
