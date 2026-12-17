@@ -370,4 +370,10 @@
     <string name="setting_pointerTrailRenderer_desc">Cihazınıza bağlı olarak işleme performansını iyileştirebilir veya kötüleştirebilir.\nBu seçenek geçicidir, eğer bu seçeneği değiştirmek herhangi bir iyileşme sağlarsa lütfen sorun bildirin!</string>
     <string name="pointerTrailRenderer_deferred">Gecikmeli</string>
     <string name="pointerTrailRenderer_eager">İstekli</string>
+    <string name="setting_symbolOpacity">Simge opaklığı</string>
+    <string name="setting_backAndForthSwipeBehaviour">İleri-geri kaydırma davranışı</string>
+    <string name="setting_hapticFeedbackTypes">Geri bildirim türleri</string>
+    <string name="modifierBehaviourOption_duplicate">Eylemi iki kere gerçekleştir</string>
+    <string name="hapticFeedbackTypes_vibration">Titreşim</string>
+    <string name="hapticFeedbackTypes_audio">Ses</string>
 </resources>
