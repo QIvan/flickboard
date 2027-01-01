@@ -50,18 +50,14 @@ jobs:
       - name: Build plainDebug APK
         run: ./gradlew assemblePlainDebug
 
-      - name: Point dev-latest tag to current commit
-        run: |
-          git tag -f dev-latest
-          git push -f origin dev-latest
-
-      - name: Publish rolling dev-latest pre-release
+      - name: Publish dev release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: dev-latest
-          name: Dev Build (Latest)
-          prerelease: true
-          make_latest: false
+          tag_name: dev-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: Dev build ${{ github.run_number }} (${{ github.ref_name }})
+          prerelease: false
+          make_latest: true
           fail_on_unmatched_files: true
           body: |
             Automated `plainDebug` build (`se.nullable.flickboard.debug`).
@@ -69,3 +65,17 @@ jobs:
             - Commit: `${{ github.sha }}`
             - Installs side-by-side with the release version of Flickboard.
           files: app/build/outputs/apk/plain/debug/*.apk
+
+
+      - name: Delete old dev releases (keep newest 5)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # Remove the old rolling pre-release from the previous setup, if present
+          gh release delete dev-latest --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,createdAt \
+            --jq '[.[] | select(.tagName | startswith("dev-"))] | sort_by(.createdAt) | reverse | .[5:] | .[].tagName' \
+          | while read -r tag; do
+              gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+            done
