@@ -7,7 +7,9 @@ androidx-core = "1.19.1"
 androidx-core-splashscreen = "1.2.0"
 androidx-emoji2 = "1.7.0"
 androidx-lifecycle = "2.11.1"
-androidx-navigation = "2.10.2"
+# Pinned: 2.10.x NavHost requires a NavigationEventDispatcherOwner, which KeyboardService
+# (an InputMethodService, not a ComponentActivity) doesn't provide -> crash when the keyboard opens.
+androidx-navigation = "2.9.7"
 androidx-paging = "3.5.3"
 androidx-room = "2.8.5"
 androidx-test-espresso = "3.7.0"
