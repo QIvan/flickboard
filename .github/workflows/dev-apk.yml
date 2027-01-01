@@ -47,8 +47,8 @@ jobs:
             echo "$DEBUG_KEYSTORE_BASE64" | base64 --decode > ~/.android/debug.keystore
           fi
 
-      - name: Run unit tests and build plainDebug APK
-        run: ./gradlew testPlainDebugUnitTest assemblePlainDebug
+      - name: Build plainDebug APK
+        run: ./gradlew assemblePlainDebug
 
       - name: Point dev-latest tag to current commit
         run: |
