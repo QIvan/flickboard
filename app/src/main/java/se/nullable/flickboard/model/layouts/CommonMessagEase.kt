@@ -204,10 +204,6 @@ val CONTROL_MESSAGEASE_LAYER =
                         Direction.LEFT to Action.FastDelete(direction = SearchDirection.Backwards),
                         Direction.RIGHT to Action.FastDelete(direction = SearchDirection.Forwards),
                     ),
-                    holdAction = Action.Delete(
-                        direction = SearchDirection.Forwards,
-                        boundary = TextBoundary.Word,
-                    ),
                 ),
             ),
             // enter

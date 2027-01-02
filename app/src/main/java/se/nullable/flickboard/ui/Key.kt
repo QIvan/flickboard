@@ -67,6 +67,7 @@ import se.nullable.flickboard.model.FieldType
 import se.nullable.flickboard.model.Gesture
 import se.nullable.flickboard.model.KeyM
 import se.nullable.flickboard.model.KeyboardState
+import se.nullable.flickboard.model.TextBoundary
 import se.nullable.flickboard.model.TextDirection
 import se.nullable.flickboard.ui.layout.KeyLabelGrid
 import se.nullable.flickboard.ui.settings.AppSettings
@@ -162,6 +163,14 @@ fun Key(
             }
             return onAction.onAction(action, key, gesture)
         }
+        fun resolveGestureAction(gesture: Gesture): Action? =
+            gesture.normalizeToFlick(
+                clockwiseCircleBehaviour = clockwiseCircleBehaviour.value,
+                counterClockwiseCircleBehaviour = counterClockwiseCircleBehaviour.value,
+                backAndForthSwipeBehaviour = backAndForthSwipeBehaviour.value,
+                longHoldBehaviour = longHoldBehaviour.value,
+            ).resolveAction(key)
+
         Modifier.pointerInput(key) {
             awaitEachConcurrentGesture { readyForNext ->
                 val down = awaitAnyDown().also { it.consume() }
@@ -187,6 +196,14 @@ fun Key(
                             action,
                             gesture = null,
                             isFast = true,
+                        )
+                    },
+                    resolveAction = ::resolveGestureAction,
+                    onRepeatAction = { action ->
+                        handleAction(
+                            action,
+                            gesture = null,
+                            isFast = false,
                         )
                     },
                     trailState = trailState.value,
@@ -418,6 +435,8 @@ private suspend fun AwaitPointerEventScope.awaitGesture(
     gestureRecognizer: GestureRecognizer,
     fastActions: Map<Direction, Action>,
     onFastAction: (Action) -> Boolean,
+    resolveAction: (Gesture) -> Action?,
+    onRepeatAction: (Action) -> Boolean,
     trailState: PointerTrailState.TrailRegistry<*>.ForKey?,
     // GestureLibrary isn't available on all platforms, so only grab it lazily
     gestureLibrary: () -> GestureLibrary,
@@ -437,6 +456,8 @@ private suspend fun AwaitPointerEventScope.awaitGesture(
     var mostExtremePosFromDown = Offset(0F, 0F)
     var mostExtremeDistanceFromDownSquared = 0F
     var fastActionTraveled = Offset(0F, 0F)
+    var holdAnchor: Offset? = null
+    var holdDeadlineNanos = 0L
     // cache squared slops to avoid having to take square roots
     val swipeSlopSquared = swipeThreshold.toPx().pow(2)
     val fastSwipeSlopSquared = fastSwipeThreshold.toPx().pow(2)
@@ -444,7 +465,57 @@ private suspend fun AwaitPointerEventScope.awaitGesture(
     while (true) {
         val event: PointerEvent =
             when {
-                isDragging -> awaitPointerEvent()
+                isDragging -> {
+                    val candidateDelete = if (
+                        (!fastActionPerformed || fastActionType == FastActionType.Delete) &&
+                        gestureRecognizer == GestureRecognizer.Default &&
+                        mostExtremeDistanceFromDownSquared > 0F
+                    ) {
+                        val lastPos = positions.lastOrNull() ?: down.position
+                        val lastPosFromDown = lastPos - down.position
+                        val isShift =
+                            (lastPosFromDown - mostExtremePosFromDown).getDistanceSquared() >
+                                mostExtremeDistanceFromDownSquared / 4
+                        if (isShift) {
+                            val candidateFlick = Gesture.Flick(
+                                direction = mostExtremePosFromDown.direction(),
+                                longHold = false,
+                                longSwipe = (lastPosFromDown / size).getDistanceSquared() > longSwipeSlopSquared,
+                                shift = true,
+                                transientShift = true,
+                                duplicate = false,
+                            )
+                            resolveAction(candidateFlick) as? Action.Delete
+                        } else {
+                            null
+                        }
+                    } else {
+                        null
+                    }
+                    if (candidateDelete != null) {
+                        if (holdAnchor == null) {
+                            holdAnchor = positions.lastOrNull() ?: down.position
+                            holdDeadlineNanos =
+                                System.nanoTime() + longHoldThresholdMillis.toLong() * 1_000_000L
+                        }
+                        val remainingMillis = (holdDeadlineNanos - System.nanoTime()) / 1_000_000L
+                        val timedEvent = if (remainingMillis > 0L) {
+                            withTimeoutOrNull(remainingMillis) { awaitPointerEvent() }
+                        } else {
+                            null
+                        }
+                        if (timedEvent == null) {
+                            repeatDeleteOnHold(down, candidateDelete, onRepeatAction) {
+                                trail?.onUp()
+                            }
+                            return null
+                        }
+                        timedEvent
+                    } else {
+                        holdAnchor = null
+                        awaitPointerEvent()
+                    }
+                }
                 else -> {
                     // initial check: wait for touch slop (indicating a drag),
                     // release (indicating a tap), or timeout (indicating a long hold)
@@ -479,6 +550,13 @@ private suspend fun AwaitPointerEventScope.awaitGesture(
                     when (event) {
                         // withTimeoutOrNull returns null on timeout, indicating a long hold
                         null -> {
+                            val centerDelete = resolveAction(Gesture.Tap) as? Action.Delete
+                            if (centerDelete != null) {
+                                repeatDeleteOnHold(down, centerDelete, onRepeatAction) {
+                                    trail?.onUp()
+                                }
+                                return null
+                            }
                             trail?.onUp()
                             return Gesture.Flick(
                                 Direction.CENTER,
@@ -520,6 +598,12 @@ private suspend fun AwaitPointerEventScope.awaitGesture(
             } else {
                 positions.add(change.position)
                 trail?.addPoint(change.position)
+                val anchor = holdAnchor
+                if (anchor != null && (change.position - anchor).getDistanceSquared() > swipeSlopSquared) {
+                    holdAnchor = change.position
+                    holdDeadlineNanos =
+                        System.nanoTime() + longHoldThresholdMillis.toLong() * 1_000_000L
+                }
             }
             val posFromDown = change.position - down.position
             val distanceFromDownSquared = posFromDown.getDistanceSquared()
@@ -617,6 +701,41 @@ private suspend fun AwaitPointerEventScope.awaitGesture(
     }
 }
 
+private suspend fun AwaitPointerEventScope.repeatDeleteOnHold(
+    down: PointerInputChange,
+    action: Action.Delete,
+    onRepeatAction: (Action) -> Boolean,
+    onRelease: () -> Unit,
+) {
+    val (initialIntervalMillis, minIntervalMillis, acceleration) = when (action.boundary) {
+        TextBoundary.Character -> Triple(120L, 25L, 0.85F)
+        TextBoundary.Word, TextBoundary.Line -> Triple(280L, 90L, 0.88F)
+    }
+    var intervalMillis = initialIntervalMillis
+    while (true) {
+        onRepeatAction(action)
+        val deadlineNanos = System.nanoTime() + intervalMillis * 1_000_000L
+        while (true) {
+            val remainingMillis = (deadlineNanos - System.nanoTime()) / 1_000_000L
+            if (remainingMillis <= 0L) {
+                break
+            }
+            val event = withTimeoutOrNull(remainingMillis) {
+                awaitPointerEvent()
+            } ?: break
+            for (change in event.changes) {
+                if (change.id == down.id && (change.isConsumed || change.changedToUpIgnoreConsumed())) {
+                    if (change.changedToUpIgnoreConsumed()) {
+                        change.consume()
+                    }
+                    onRelease()
+                    return
+                }
+            }
+        }
+        intervalMillis = (intervalMillis * acceleration).toLong().coerceAtLeast(minIntervalMillis)
+    }
+}
 
 private fun shapeLooksLikeCircle(
     points: List<Offset>,
